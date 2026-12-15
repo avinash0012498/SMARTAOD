@@ -6,13 +6,12 @@ workflows:
     environment:
       java: 17
     scripts:
-      - name: Install Gradle 8.11.1
-        script: |
-          curl -sL https://services.gradle.org/distributions/gradle-8.11.1-bin.zip -o /tmp/g.zip
-          unzip -q /tmp/g.zip -d /tmp
       - name: Build debug APK
         script: |
-          cd "$(dirname "$(find . -name settings.gradle.kts | head -1)")"
+          unzip -oq SmartPeekAOD.zip
+          curl -sL https://services.gradle.org/distributions/gradle-8.11.1-bin.zip -o /tmp/g.zip
+          unzip -q /tmp/g.zip -d /tmp
+          cd SmartPeekAOD
           /tmp/gradle-8.11.1/bin/gradle :app:assembleDebug --no-daemon
     artifacts:
-      - "**/app-debug.apk"
+      - "SmartPeekAOD/app/build/outputs/apk/debug/app-debug.apk"
